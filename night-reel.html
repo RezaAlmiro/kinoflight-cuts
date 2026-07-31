@@ -36,12 +36,16 @@
   .cue { position: fixed; left: 50%; bottom: 4svh; transform: translateX(-50%); font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: #e08e3c; opacity: calc(0.85 * (1 - var(--kf-cold-open))); pointer-events: none; }
   .cue span { display: inline-block; animation: kf-cue 2.8s ease-in-out infinite alternate; }
   @keyframes kf-cue { from { opacity: 0.4; } to { opacity: 1; } }
+  .kf-take { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 2147483645; align-items: center; gap: 0.6em; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #edebe8; background: color-mix(in oklab, #140f0a 88%, transparent); border: 1px solid color-mix(in oklab, #edebe8 25%, transparent); border-radius: 999px; padding: 0.7em 1.2em 0.7em 1em; cursor: pointer; }
+  .kf-take::before { content: ''; width: 0.55em; height: 0.55em; border-radius: 50%; background: #e08e3c; }
+  .kf-take:hover, .kf-take:focus-visible { border-color: #e08e3c; color: #e08e3c; outline: none; }
   @media (prefers-reduced-motion: reduce) {
-    .spacer { display: none; }
-    .stage { position: static; }
-    .scene { position: static; opacity: 1 !important; transform: none !important; min-height: 100svh; }
-    .cue { display: none; }
-    .cue span { animation: none; }
+    :root:not(.kf-motion-on) .spacer { display: none; }
+    :root:not(.kf-motion-on) .stage { position: static; }
+    :root:not(.kf-motion-on) .scene { position: static; opacity: 1 !important; transform: none !important; min-height: 100svh; }
+    :root:not(.kf-motion-on) .cue { display: none; }
+    :root:not(.kf-motion-on) .cue span { animation: none; }
+    .kf-take { display: inline-flex; }
   }
 </style>
 </head>
@@ -81,6 +85,7 @@
   </main>
   <div class="kf-atmos" aria-hidden="true"></div>
   <p class="cue" aria-hidden="true"><span>scroll</span></p>
+  <button class="kf-take" type="button" aria-pressed="false">roll the full cut</button>
   <script>/*!
  * GSAP 3.12.5
  * https://gsap.com
@@ -106,7 +111,11 @@
 
 </script>
   <script>
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const kfReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let kfOn = false;
+  const kfBoot = () => {
+    if (kfOn) return;
+    kfOn = true;
     gsap.registerPlugin(ScrollTrigger);
     const root = document.documentElement;
     let range = 0;
@@ -251,6 +260,25 @@
         requestAnimationFrame(tick);
       })();
     }
+  };
+  // The take-control: calm stays the default under reduce; the full cut is one
+  // explicit gesture away, and the choice sticks for every cut on this origin.
+  if (!kfReduce) { kfBoot(); }
+  else {
+    const btn = document.querySelector('.kf-take');
+    const setTake = (on) => {
+      document.documentElement.classList.toggle('kf-motion-on', on);
+      btn.textContent = on ? 'cut to the calm take' : 'roll the full cut';
+      btn.setAttribute('aria-pressed', String(on));
+    };
+    let choice = null; try { choice = localStorage.getItem('kf-motion'); } catch (e) {}
+    if (choice === 'full') { setTake(true); kfBoot(); ScrollTrigger.refresh(); }
+    btn.addEventListener('click', () => {
+      const on = !document.documentElement.classList.contains('kf-motion-on');
+      try { localStorage.setItem('kf-motion', on ? 'full' : 'calm'); } catch (e) {}
+      if (on) { setTake(true); scrollTo(0, 0); kfBoot(); ScrollTrigger.refresh(); }
+      else { location.reload(); }
+    });
   }
   </script>
 </body>
