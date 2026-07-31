@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" style="--kf-first-quiet: 0; --kf-three-titles: 0; --kf-the-held-breath: 0; --kf-exhale: 0; --kf-curtain-cut: 0;">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tidewater-season — spectacle cut</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238fb6aa'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #060a0c; color: #edf1ec; font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+  .spacer { height: calc(15.09 * 100svh); }
+  .stage { position: fixed; inset: 0; overflow: hidden; }
+  .scene { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 8svh 8vw; }
+  .slate { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; color: #8fb6aa; margin-bottom: 2.5rem; }
+  .headline { font-size: clamp(2.4rem, 7vw, 6.5rem); font-weight: 400; line-height: 1.05; max-width: 18ch; }
+  .sub { margin-top: 2rem; font-size: clamp(1rem, 1.6vw, 1.3rem); color: color-mix(in oklab, #edf1ec 72%, transparent); max-width: 44ch; justify-self: center; line-height: 1.6; }
+  .scene { opacity: 0; }
+  .scene[data-beat="first-quiet"] { opacity: 1; }
+
+  .cue { position: fixed; left: 50%; bottom: 4svh; transform: translateX(-50%); font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: #8fb6aa; opacity: calc(0.85 * (1 - var(--kf-first-quiet))); pointer-events: none; }
+  .cue span { display: inline-block; animation: kf-cue 2.8s ease-in-out infinite alternate; }
+  @keyframes kf-cue { from { opacity: 0.4; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .spacer { display: none; }
+    .stage { position: static; }
+    .scene { position: static; opacity: 1 !important; transform: none !important; min-height: 100svh; }
+    .cue { display: none; }
+    .cue span { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="spacer" aria-hidden="true"></div>
+  <main class="stage">
+
+      <section class="scene" data-beat="first-quiet" data-role="establish" style="z-index:1">
+        <p class="slate">01 · establish</p>
+        <h1 class="headline">Tidewater. The 2027 season.</h1>
+        
+      </section>
+
+      <section class="scene" data-beat="three-titles" data-role="build" style="z-index:2">
+        <p class="slate">02 · build</p>
+        <h2 class="headline">UNDERTOW · MERIDIAN · THE SHALLOWS</h2>
+        
+      </section>
+
+      <section class="scene" data-beat="the-held-breath" data-role="signature" style="z-index:3">
+        <p class="slate">03 · signature</p>
+        <h2 class="headline">Three premieres, one breath.</h2>
+        
+      </section>
+
+      <section class="scene" data-beat="exhale" data-role="release" style="z-index:4">
+        <p class="slate">04 · release</p>
+        <h2 class="headline">Three nights. One stage. Your seat is waiting.</h2>
+        
+      </section>
+
+      <section class="scene" data-beat="curtain-cut" data-role="cut" style="z-index:5">
+        <p class="slate">05 · cut</p>
+        <h2 class="headline">Season tickets — on sale now</h2>
+        
+      </section>
+  </main>
+  <p class="cue" aria-hidden="true"><span>scroll</span></p>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.registerPlugin(ScrollTrigger);
+    const root = document.documentElement;
+    let range = 0;
+    const measure = () => { range = document.body.scrollHeight - innerHeight; };
+    measure();
+    addEventListener('resize', () => { measure(); ScrollTrigger.refresh(); });
+    const BEATS = [{"id":"first-quiet","start":0,"end":0.16},{"id":"three-titles","start":0.14,"end":0.42},{"id":"the-held-breath","start":0.42,"end":0.66},{"id":"exhale","start":0.76,"end":0.92},{"id":"curtain-cut","start":0.92,"end":1}];
+    window.__kf = { beats: BEATS };
+
+    // Natural-geometry delta between the two matched elements: transforms are
+    // cleared for the measurement (the stage is fixed, so natural boxes do not
+    // depend on scroll), cached until the next refresh re-measures.
+    const kfMatchCache = new Map();
+    ScrollTrigger.addEventListener('refreshInit', () => kfMatchCache.clear());
+    const kfDelta = (f, t) => {
+      let d = kfMatchCache.get(f + '|' + t);
+      if (!d) {
+        const A = document.querySelector(f), B = document.querySelector(t);
+        d = { dx: 0, dy: 0, s: 1 };
+        if (A && B) {
+          const ta = A.style.transform, tb = B.style.transform;
+          A.style.transform = B.style.transform = 'none';
+          const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
+          A.style.transform = ta; B.style.transform = tb;
+          d = { dx: rb.left + rb.width / 2 - (ra.left + ra.width / 2),
+                dy: rb.top + rb.height / 2 - (ra.top + ra.height / 2),
+                s: (rb.width / ra.width) || 1 };
+        } else console.warn('match cut: missing element', A ? t : f);
+        kfMatchCache.set(f + '|' + t, d);
+      }
+      return d;
+    };
+    const master = gsap.timeline({ paused: true });
+
+    master.fromTo("[data-beat=first-quiet]",
+      {"opacity":1},
+      { ...{"opacity":0}, ease: "power3.in", immediateRender: false, duration: 160 }, 0);
+
+    master.fromTo("[data-beat=first-quiet] .headline",
+      {"letterSpacing":"0.02em"},
+      { ...{"letterSpacing":"0.14em"}, ease: "power3.in", immediateRender: false, duration: 160 }, 0);
+
+    master.fromTo("[data-beat=three-titles]",
+      {"opacity":0},
+      { ...{"opacity":1}, ease: "expo.out", immediateRender: false, duration: 280 }, 140);
+
+    master.fromTo("[data-beat=three-titles] .headline",
+      {"y":44,"opacity":0,"letterSpacing":"0.02em"},
+      { ...{"y":0,"opacity":1,"letterSpacing":"0.14em"}, ease: "power3.out", immediateRender: false, duration: 280 }, 140);
+
+    master.fromTo("[data-beat=three-titles]",
+      {"opacity":1},
+      { ...{"opacity":0}, ease: "power2.in", immediateRender: false, duration: 240 }, 420);
+
+    master.fromTo("[data-beat=three-titles] .slate",
+      {"opacity":1},
+      { ...{"opacity":0}, ease: "expo.out", immediateRender: false, duration: 240 }, 420);
+
+    master.fromTo("[data-beat=the-held-breath]",
+      {"opacity":0},
+      { ...{"opacity":1}, ease: "expo.out", immediateRender: false, duration: 240 }, 420);
+
+    master.fromTo("[data-beat=the-held-breath] .headline",
+      {"letterSpacing":"0.3em"},
+      { ...{"letterSpacing":"0em"}, ease: "power3.out", immediateRender: false, duration: 240 }, 420);
+
+    master.fromTo('body', { backgroundColor: "#060a0c" }, { backgroundColor: "#03060a", ease: 'none', immediateRender: false, duration: 240 }, 420);
+
+    master.fromTo("[data-beat=three-titles] .headline",
+      { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: '50% 50%' },
+      { x: () => kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").dx, y: () => kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").dy, scale: () => kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").s, opacity: 0, ease: 'power2.inOut', immediateRender: false, duration: 38.4 }, 420);
+    master.fromTo("[data-beat=the-held-breath] .headline",
+      { x: () => -kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").dx, y: () => -kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").dy, scale: () => 1 / kfDelta("[data-beat=three-titles] .headline", "[data-beat=the-held-breath] .headline").s, opacity: 0, transformOrigin: '50% 50%' },
+      { x: 0, y: 0, scale: 1, opacity: 1, ease: 'power2.inOut', immediateRender: false, duration: 38.4 }, 420);
+
+    master.fromTo("[data-beat=the-held-breath]",
+      {"opacity":1},
+      { ...{"opacity":0}, ease: "expo.out", immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo("[data-beat=the-held-breath] .headline",
+      {"letterSpacing":"0em"},
+      { ...{"letterSpacing":"0.12em"}, ease: "power1.in", immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo("[data-beat=exhale]",
+      {"opacity":0},
+      { ...{"opacity":1}, ease: "expo.out", immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo("[data-beat=exhale] .headline",
+      {"y":24,"opacity":0},
+      { ...{"y":0,"opacity":1}, ease: "power3.out", immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo('body', { backgroundColor: "#03060a" }, { backgroundColor: "#060a0c", ease: 'none', immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo("[data-beat=exhale]",
+      {"opacity":1},
+      { ...{"opacity":0}, ease: "expo.out", immediateRender: false, duration: 80 }, 920);
+
+    master.fromTo("[data-beat=curtain-cut]",
+      {"opacity":0},
+      { ...{"opacity":1}, ease: "expo.out", immediateRender: false, duration: 80 }, 920);
+
+    master.fromTo('body', { backgroundColor: "#060a0c" }, { backgroundColor: "#020405", ease: 'none', immediateRender: false, duration: 80 }, 920);
+    master.add(function () {}, 1000); // pad to full length so scrub maps 1:1 to scroll
+    const stamp = (self) => {
+      for (const b of BEATS) {
+        const v = Math.min(1, Math.max(0, (self.progress - b.start) / (b.end - b.start)));
+        root.style.setProperty('--kf-' + b.id, v.toFixed(4));
+      }
+    };
+    ScrollTrigger.create({
+      start: 0,
+      end: () => range,
+      scrub: true,
+      animation: master,
+      invalidateOnRefresh: true,
+      onUpdate: stamp,
+      onRefresh: stamp,
+    });
+
+    // Playhead — the director's monitor (whitespace #1). A REVIEW HARNESS, not a
+    // scrubber: GSAP is on record that a scrubber and the scrollbar cannot both own
+    // the transport, so the scrollbar stays the only WRITER of progress and this
+    // panel only READS the same --kf-* vars verify-edl reads. Jump-to-beat is
+    // honest because every beat is a pure function of scroll position (scrub-only).
+    // Activate by appending #kf-playhead (or ?kf-playhead) to the URL.
+    if (/[?&#]kf-playhead/.test(location.search + location.hash)) {
+      const css = document.createElement('style');
+      css.textContent = '.kf-ph{position:fixed;left:12px;bottom:12px;z-index:2147483647;background:color-mix(in oklab, #060a0c 92%, transparent);color:#edf1ec;font:11px/1.7 ui-monospace,Consolas,monospace;padding:10px 14px;border:1px solid color-mix(in oklab, #edf1ec 25%, transparent);border-radius:6px;min-width:250px}.kf-ph .hd{margin:0 0 6px;letter-spacing:.14em;text-transform:uppercase;color:#8fb6aa}.kf-ph button{all:unset;display:grid;grid-template-columns:minmax(6ch,auto) 9ch 1fr;gap:10px;align-items:center;cursor:pointer;width:100%;padding:1px 0}.kf-ph button:hover .id,.kf-ph button:focus-visible .id{color:#8fb6aa}.kf-ph .role{opacity:.55}.kf-ph .tr{height:4px;min-width:70px;background:color-mix(in oklab, #edf1ec 16%, transparent);border-radius:2px;overflow:hidden}.kf-ph .fl{display:block;height:100%;background:#8fb6aa;transform-origin:left;transform:scaleX(0)}';
+      const ph = document.createElement('aside');
+      ph.className = 'kf-ph';
+      ph.innerHTML = '<p class="hd">playhead · <span data-kf-pct>0.0</span>% of the edit</p><button type="button" data-kf-jump="0"><span class="id">first-quiet</span><span class="role">establish</span><span class="tr"><span class="fl" data-kf-fill="first-quiet"></span></span></button><button type="button" data-kf-jump="0.14"><span class="id">three-titles</span><span class="role">build</span><span class="tr"><span class="fl" data-kf-fill="three-titles"></span></span></button><button type="button" data-kf-jump="0.42"><span class="id">the-held-breath</span><span class="role">signature</span><span class="tr"><span class="fl" data-kf-fill="the-held-breath"></span></span></button><button type="button" data-kf-jump="0.76"><span class="id">exhale</span><span class="role">release</span><span class="tr"><span class="fl" data-kf-fill="exhale"></span></span></button><button type="button" data-kf-jump="0.92"><span class="id">curtain-cut</span><span class="role">cut</span><span class="tr"><span class="fl" data-kf-fill="curtain-cut"></span></span></button>';
+      document.head.append(css);
+      document.body.append(ph);
+      const live = getComputedStyle(root);
+      const pct = ph.querySelector('[data-kf-pct]');
+      const fills = Array.from(ph.querySelectorAll('[data-kf-fill]'), (el) => ['--kf-' + el.getAttribute('data-kf-fill'), el]);
+      ph.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-kf-jump]');
+        if (b) scrollTo(0, Math.round(range * Number(b.getAttribute('data-kf-jump'))));
+      });
+      (function tick() {
+        for (const [v, el] of fills) el.style.transform = 'scaleX(' + (parseFloat(live.getPropertyValue(v)) || 0) + ')';
+        pct.textContent = (range ? Math.min(100, Math.max(0, (scrollY / range) * 100)) : 0).toFixed(1);
+        requestAnimationFrame(tick);
+      })();
+    }
+  }
+  </script>
+</body>
+</html>
