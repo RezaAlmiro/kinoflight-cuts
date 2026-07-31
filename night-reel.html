@@ -134,6 +134,12 @@
       {"y":36,"opacity":0},
       { ...{"y":0,"opacity":1}, ease: "power3.out", immediateRender: false, duration: 260 }, 140);
 
+    master.fromTo('.scene[data-beat=the-roster] .slate', { yPercent: 8 }, { yPercent: -8, ease: 'none', immediateRender: false, duration: 260 }, 140);
+
+    master.fromTo('.scene[data-beat=the-roster] .headline', { yPercent: 17 }, { yPercent: -17, ease: 'none', immediateRender: false, duration: 260 }, 140);
+
+    master.fromTo('.scene[data-beat=the-roster] .sub', { yPercent: 12 }, { yPercent: -12, ease: 'none', immediateRender: false, duration: 260 }, 140);
+
     master.fromTo("[data-beat=the-roster]",
       {"opacity":1},
       { ...{"opacity":0}, ease: "expo.out", immediateRender: false, duration: 340 }, 400);
@@ -177,6 +183,12 @@
       { ...{"y":0,"opacity":1}, ease: "power3.out", immediateRender: false, duration: 220 }, 700);
 
     master.fromTo('body', { backgroundColor: "#050506" }, { backgroundColor: "#0c0c0f", ease: 'none', immediateRender: false, duration: 220 }, 700);
+
+    master.fromTo('.scene[data-beat=the-settle] .slate', { yPercent: 4 }, { yPercent: -4, ease: 'none', immediateRender: false, duration: 220 }, 700);
+
+    master.fromTo('.scene[data-beat=the-settle] .headline', { yPercent: 8 }, { yPercent: -8, ease: 'none', immediateRender: false, duration: 220 }, 700);
+
+    master.fromTo('.scene[data-beat=the-settle] .sub', { yPercent: 6 }, { yPercent: -6, ease: 'none', immediateRender: false, duration: 220 }, 700);
 
     master.fromTo("[data-beat=the-settle]",
       {"opacity":1},

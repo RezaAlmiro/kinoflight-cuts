@@ -195,6 +195,10 @@
       { ...{"letterSpacing":"0.08em"}, ease: "power1.out", immediateRender: false, duration: 140 }, 860);
 
     master.fromTo('body', { backgroundColor: "#f5eeeb" }, { backgroundColor: "#f3ede3", ease: 'none', immediateRender: false, duration: 140 }, 860);
+
+    master.fromTo('.scene[data-beat=reserve] .slate', { yPercent: 4 }, { yPercent: -4, ease: 'none', immediateRender: false, duration: 140 }, 860);
+
+    master.fromTo('.scene[data-beat=reserve] .headline', { yPercent: 8 }, { yPercent: -8, ease: 'none', immediateRender: false, duration: 140 }, 860);
     master.add(function () {}, 1000); // pad to full length so scrub maps 1:1 to scroll
     const stamp = (self) => {
       for (const b of BEATS) {

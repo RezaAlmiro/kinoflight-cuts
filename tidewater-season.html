@@ -196,6 +196,10 @@
 
     master.fromTo('body', { backgroundColor: "#03060a" }, { backgroundColor: "#060a0c", ease: 'none', immediateRender: false, duration: 160 }, 760);
 
+    master.fromTo('.scene[data-beat=exhale] .slate', { yPercent: 4 }, { yPercent: -4, ease: 'none', immediateRender: false, duration: 160 }, 760);
+
+    master.fromTo('.scene[data-beat=exhale] .headline', { yPercent: 8 }, { yPercent: -8, ease: 'none', immediateRender: false, duration: 160 }, 760);
+
     master.fromTo("[data-beat=exhale]",
       {"opacity":1},
       { ...{"opacity":0}, ease: "expo.out", immediateRender: false, duration: 80 }, 920);
